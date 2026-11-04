@@ -4,11 +4,7 @@ version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.12"
-dependencies = [
-    "httpx2>=2.5.0",
-    "pydantic>=2.13.4",
-    "python-dotenv>=1.2.1",
-]
+dependencies = []
 
 classifiers = [
     "Development Status :: 3 - Alpha",
@@ -24,48 +20,19 @@ classifiers = [
     "Natural Language :: Spanish",
 ]
 
-[dependency-groups]
-dev = [
-    "autoflake>=2.3.1",
-    "isort>=7.0.0",
-    "pre-commit>=4.4.0",
-    "ruff>=0.14.4",
-]
+[project.urls]
+Repository = "https://github.com/MichaelSuarez0/git-tracker"
+Changelog = "https://github.com/MichaelSuarez0/git-tracker/blob/main/CHANGELOG.md"
 
+[dependency-groups]
+dev = ["pytest", "ruff"]
 
 [build-system]
-requires = ["hatchling"]
-build-backend = "hatchling.build"
+requires = ["uv_build>=0.12.10,<0.13.0"]
+build-backend = "uv_build"
 
-[tool.hatch.build.targets.wheel]
-packages = ["src/git_tracker"]
-
-[tool.bumpversion]
-current_version = "0.1.0"
-parse = "(?P<major>\\d+)\\.(?P<minor>\\d+)\\.(?P<patch>\\d+)"
-serialize = ["{major}.{minor}.{patch}"]
-search = "{current_version}"
-replace = "{new_version}"
-regex = false
-ignore_missing_version = false
-tag = true
-sign_tags = false
-tag_name = "v{new_version}"
-tag_message = "Bump version: {current_version} → {new_version}"
-allow_dirty = false
-commit = true
-message = "chore(release): bump version {current_version} → {new_version}"
-commit_args = ""
-
-[[tool.bumpversion.files]]
-filename = "pyproject.toml"
-search = 'version = "{current_version}"'
-replace = 'version = "{new_version}"'
-
-[[tool.bumpversion.files]]
-filename = "src/git_tracker/__init__.py"
-search = '__version__ = "{current_version}"'
-replace = '__version__ = "{new_version}"'
+[tool.pytest.ini_options]
+testpaths = ["tests"]
 
 [tool.ruff.lint]
 select = ["F", "I", "E"]
