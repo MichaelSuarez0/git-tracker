@@ -9,5 +9,7 @@ logging.root.setLevel(logging.INFO)
 
 load_dotenv()
 
-TOKEN = os.getenv("GITHUB_API_TOKEN", "")
+TOKEN = os.getenv("GITHUB_API_TOKEN")
+if not TOKEN:
+    raise AssertionError("No GITHUB_API_TOKEN detected")
 USERNAME = "MichaelSuarez0"
